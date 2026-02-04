@@ -1,0 +1,37 @@
+global:  
+  aws:
+    accountId: "211125706777"
+    region: "eu-central-1"
+  license: non-production
+  ingressDomain:  adore-agcs-dev.adore-agcs-dev-68tpm-nujrwzzmqhk.ec1.aws.aztec.cloud.allianz
+  ingress:
+    ingressClassName: alb
+    alb:
+      certificateArn: arn:aws:acm:eu-central-1:211125706777:certificate/3678d366-a45d-4d57-9e42-590178566ff2
+      subnetIds: subnet-000a82ff5baaf5192,subnet-0416b375ec3625111
+
+  db2Configuration:
+    gcd:
+      databaseHost: 44.126.4.13
+      databasePort: 50200
+      databaseName: gcdd
+
+    icn:
+      databaseHost: 44.126.4.13
+      databasePort: 50202
+      databaseName: fncnd
+
+  p8Configuration:
+    objectStores:
+      - name: AGCSD
+        databaseHost: 44.126.4.13
+        databasePort: 50201
+        datasourceName: FNAGCSDDS
+        xaDatasourceName: FNAGCSDDSXA
+        databaseName: fnosd
+
+icp4a:
+  storage:
+    managedClaims:
+      efsFsId: fs-02695a96187032a4f
+      efsAccessPointId: fsap-0905dd4a1d69dc3f0
