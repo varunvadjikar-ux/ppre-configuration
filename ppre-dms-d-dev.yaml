@@ -14,18 +14,18 @@ global:
     gcd:
       databaseHost: 44.126.212.74
       databasePort: 50200
-      databaseName: gcdd
+      databaseName: FNDB
 
     icn:
       databaseHost: 44.126.212.74
-      databasePort: 50202
+      databasePort: 50200
       databaseName: FNDB
 
   p8Configuration:
     objectStores:
       - name: AREOS
         databaseHost: 44.126.212.74
-        databasePort: 50201
+        databasePort: 50200
         datasourceName: FNDBDS
         xaDatasourceName: FNDBDSXA
         databaseName: FNDB
