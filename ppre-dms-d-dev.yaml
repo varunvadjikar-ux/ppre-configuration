@@ -1,4 +1,5 @@
-global:  
+global:
+  firstInstallation: true  
   aws:
     accountId: "407421832491"
     region: "eu-central-1"
