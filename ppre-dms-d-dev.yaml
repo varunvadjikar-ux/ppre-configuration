@@ -31,11 +31,11 @@ global:
         datasourceName: FNDBDS
         xaDatasourceName: FNDBDSXA
         databaseName: FNDB
-icn:
-  dbSchema: ICN1
-  tableSpace: ICNTS
 
 icp4a:
+  icn:
+   dbSchema: ICN1
+   tableSpace: ICNTS
   storage:
     managedClaims:
       efsFsId: fs-0aa502858e8d17fbf
