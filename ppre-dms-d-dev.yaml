@@ -22,6 +22,7 @@ global:
       databasePort: 50200
       databaseName: FNDB
 
+
   p8Configuration:
     objectStores:
       - name: AREOS
@@ -30,6 +31,9 @@ global:
         datasourceName: FNDBDS
         xaDatasourceName: FNDBDSXA
         databaseName: FNDB
+icn:
+  dbSchema: ICN1
+  tableSpace: ICNTS
 
 icp4a:
   storage:
