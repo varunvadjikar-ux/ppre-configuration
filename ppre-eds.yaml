@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ppre-dms-d-eds-deploy
+  namespace: ppre-dms-d
+  labels:
+    app: ppre-dms-d-eds-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ppre-dms-d-eds-deploy
+  template:
+    metadata:
+      labels:
+        app: ppre-dms-d-eds-deploy
+    spec:
+      securityContext:
+        runAsUser: 0
+        runAsGroup: 0
+        fsGroup: 0
+      containers:
+      - name: ppre-dms-d-eds-deploy
+        image: registry.regional.devops-services.ec1.aws.aztec.cloud.allianz/adsr-7sc6s/ppre-dms-custom-apps:areedsservice-1.0
+        command: ["/bin/bash", "-c", "sleep infinity"]
+        volumeMounts:
+        - name: eds-json
+          mountPath: /opt/jsonreg
+          subPath: edsJson      # only mount this folder
+      volumes:
+      - name: eds-json
+        persistentVolumeClaim:
+          claimName: ppre-dms-d-ppre-dms-d-icn-pluginstore   # existing ICN EFS PVC
