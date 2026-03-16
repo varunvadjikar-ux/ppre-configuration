@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ppre-dms-d-ppre-dms-d-eds-filestore
+spec:
+  accessModes:
+    - ReadWriteOnce  
+  storageClassName: ppre-efs-sc
+  resources:
+    requests:
+      storage: 10Gi
