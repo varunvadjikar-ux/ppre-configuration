@@ -1,5 +1,9 @@
 global:
+<<<<<<< HEAD
   firstInstallation: true  
+=======
+  firstInstallation: false 
+>>>>>>> b440d576321ea0711a201d64bbd82746b2000ec8
   aws:
     accountId: "407421832491"
     region: "eu-central-1"
@@ -22,6 +26,7 @@ global:
       databasePort: 50200
       databaseName: FNDB
 
+
   p8Configuration:
     objectStores:
       - name: AREOS
@@ -32,6 +37,9 @@ global:
         databaseName: FNDB
 
 icp4a:
+  icn:
+   dbSchema: ICN1
+   tableSpace: ICNTS
   storage:
     managedClaims:
       efsFsId: fs-0aa502858e8d17fbf
