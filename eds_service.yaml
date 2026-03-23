@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ppre-dms-d-eds-service
+  namespace: ppre-dms-d
+  labels:
+    app: ppre-dms-d-eds-deploy
+spec:
+  selector:
+    app: ppre-dms-d-eds-deploy
+  ports:
+    - name: http
+      port: 8080         # service port (adjust if needed)
+      targetPort: 8080   # container port (adjust if needed)
+  type: ClusterIP        # change to LoadBalancer or NodePort if external access is required
