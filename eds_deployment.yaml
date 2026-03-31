@@ -16,7 +16,7 @@ spec:
         app: ppre-dms-d-eds-deploy
     spec:
       securityContext:
-        runAsUser: 0
+        runAsUser: 50001
         runAsGroup: 0
         fsGroup: 0
         

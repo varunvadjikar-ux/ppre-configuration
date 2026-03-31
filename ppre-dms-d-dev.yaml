@@ -1,9 +1,5 @@
 global:
-<<<<<<< HEAD
-  firstInstallation: true  
-=======
-  firstInstallation: false 
->>>>>>> b440d576321ea0711a201d64bbd82746b2000ec8
+  firstInstallation: false  
   aws:
     accountId: "407421832491"
     region: "eu-central-1"
