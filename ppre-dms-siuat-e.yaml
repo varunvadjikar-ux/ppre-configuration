@@ -1,0 +1,42 @@
+global:
+  firstInstallation: true  
+  aws:
+    accountId: "407421832491"
+    region: "eu-central-1"
+  license: non-production
+  ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
+ 
+  ingress:
+    ingressClassName: alb
+    alb:
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
+      subnetIds: subnet-0516c68277b8fd803,subnet-01bdc0b935dcd1626
+ 
+  db2Configuration:
+    gcd:
+      databaseHost: 44.86.92.147
+      databasePort: 50200
+      databaseName: FNDB01
+ 
+    icn:
+      databaseHost: 44.86.92.147
+      databasePort: 50200
+      databaseName: FNDB01
+ 
+  p8Configuration:
+    objectStores:
+      - name: AREOS
+        databaseHost: 44.86.92.147
+        databasePort: 50200
+        datasourceName: FNDBDS
+        xaDatasourceName: FNDBDSXA
+        databaseName: FNDB
+ 
+icp4a:
+  icn:
+    enabled: false
+ 
+  storage:
+    managedClaims:
+      efsFsId: fs-0ed37449df8c80c69
+      efsAccessPointId: fsap-051ef18f0cde8fcdc
