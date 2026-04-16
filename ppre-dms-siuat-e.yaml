@@ -11,6 +11,15 @@ global:
     alb:
       certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
       subnetIds: subnet-0516c68277b8fd803,subnet-01bdc0b935dcd1626
+
+  additionalDefaultLdapConfigurations:
+    allianzDe: true
+    ldapHost: ppredmsnp-ldap-allianzde-nlb-04e94ff8583760e5.elb.eu-central-1.amazonaws.com
+
+  ldapConfiguration:
+    ldapHost: ppredmsnp-ldap-wwgoom-nlb-4c465c72a1dd93c9.elb.eu-central-1.amazonaws.com
+    allianzNA: true
+    ldapHost: ppredmsnp-ldap-allianzna-nlb-299459e7ca9a668e.elb.eu-central-1.amazonaws.com
  
   db2Configuration:
     gcd:
