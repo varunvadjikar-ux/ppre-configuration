@@ -24,19 +24,19 @@ global:
   db2Configuration:
     gcd:
       databaseHost: 44.86.92.147
-      databasePort: 50200
+      databasePort: 50201
       databaseName: FNDB01
  
     icn:
       databaseHost: 44.86.92.147
-      databasePort: 50200
+      databasePort: 50201
       databaseName: FNDB01
  
   p8Configuration:
     objectStores:
       - name: AREOS
         databaseHost: 44.86.92.147
-        databasePort: 50200
+        databasePort: 50201
         datasourceName: FNDBDS
         xaDatasourceName: FNDBDSXA
         databaseName: FNDB01
