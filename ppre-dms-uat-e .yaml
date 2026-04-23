@@ -1,5 +1,5 @@
 global:
-  firstInstallation: false  
+  firstInstallation: true  
   aws:
     accountId: "407421832491"
     region: "eu-central-1"
@@ -50,3 +50,4 @@ icp4a:
     managedClaims:
       efsFsId: fs-0ed37449df8c80c69
       efsAccessPointId: fsap-0448fa7b73f7f9bc2
+      efsRootDir: "/efs-uat/"
