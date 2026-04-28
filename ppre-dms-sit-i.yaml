@@ -1,15 +1,15 @@
 global:
-  firstInstallation: false  
+  firstInstallation: true
   aws:
     accountId: "407421832491"
     region: "eu-central-1"
   license: non-production
   ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
- 
+
   ingress:
     ingressClassName: alb
     alb:
-      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
       subnetIds: subnet-05a588cebfe36a663,subnet-063bf12c45f7dc014
 
   additionalDefaultLdapConfigurations:
@@ -20,27 +20,28 @@ global:
     ldapHost: ppredmsnp-ldap-wwgoom-nlb-4c465c72a1dd93c9.elb.eu-central-1.amazonaws.com
     allianzNA: true
     ldapHost: ppredmsnp-ldap-allianzna-nlb-299459e7ca9a668e.elb.eu-central-1.amazonaws.com
- 
+
   db2Configuration:
+    db2preCheck: false
     gcd:
       databaseHost: 44.86.92.147
       databasePort: 50201
       databaseName: FNDB01
- 
+
     icn:
       databaseHost: 44.86.92.147
       databasePort: 50201
       databaseName: FNDB01
- 
+
   p8Configuration:
     objectStores:
       - name: AREOS
         databaseHost: 44.86.92.147
         databasePort: 50201
-        datasourceName: FNDBDS
-        xaDatasourceName: FNDBDSXA
+        datasourceName: FNOSDS
+        xaDatasourceName: FNOSDSXA
         databaseName: FNDB01
- 
+
 icp4a:
   icn:
     enabled: true
@@ -50,8 +51,9 @@ icp4a:
     enabled: false
   p8:
     enabled: false
- 
-  storage:
-    managedClaims:
-      efsFsId: fs-0ed37449df8c80c69
-      efsAccessPointId: fsap-051ef18f0cde8fcdc
+
+storage:
+  managedClaims:
+    efsFsId: fs-083bc33f1640bfb1f
+    efsAccessPointId: <new-sit-i-ap-id>
+    efsRootDir: "/efs-sit-i/"
