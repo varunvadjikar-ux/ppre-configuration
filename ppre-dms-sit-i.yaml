@@ -1,8 +1,8 @@
 global:
-  firstInstallation: true
+  firstInstallation: false
   aws:
     accountId: "407421832491"
-    region: "eu-central-1"
+    region: eu-central-1
   license: non-production
   ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
 
@@ -14,12 +14,12 @@ global:
 
   additionalDefaultLdapConfigurations:
     allianzDe: true
-    ldapHost: ppredmsnp-ldap-allianzde-nlb-04e94ff8583760e5.elb.eu-central-1.amazonaws.com
+    ldapHost: ppredmsnp-ldap-allianzde-i-nlb-01afb668f8f2fe15.elb.eu-central-1.amazonaws.com
 
   ldapConfiguration:
-    ldapHost: ppredmsnp-ldap-wwgoom-nlb-4c465c72a1dd93c9.elb.eu-central-1.amazonaws.com
+    ldapHost: ppredmsnp-ldap-wwgoom-i-nlb-a7736af632388fec.elb.eu-central-1.amazonaws.com
     allianzNA: true
-    ldapHost: ppredmsnp-ldap-allianzna-nlb-299459e7ca9a668e.elb.eu-central-1.amazonaws.com
+    ldapHost: ppredmsnp-ldap-allianzna-i-nlb-b95f0a10f0cf63e7.elb.eu-central-1.amazonaws.com
 
   db2Configuration:
     db2preCheck: false
@@ -27,7 +27,6 @@ global:
       databaseHost: 44.86.92.147
       databasePort: 50201
       databaseName: FNDB01
-
     icn:
       databaseHost: 44.86.92.147
       databasePort: 50201
@@ -42,9 +41,16 @@ global:
         xaDatasourceName: FNOSDSXA
         databaseName: FNDB01
 
+  secretManager:
+    ibmBanSecretName: ppre-dms-sit-i-ldap-p8admin
+    icnDatabaseSecretName: ppre-dms-sit-i-db2-icn
+    ldapBindSecretName: ppre-dms-sit-i-ldap-p8bind
+
 icp4a:
   icn:
     enabled: true
+    dbSchema: ICN
+    tableSpace: ICN
   cpe:
     enabled: false
   css:
@@ -52,8 +58,8 @@ icp4a:
   p8:
     enabled: false
 
-storage:
-  managedClaims:
-    efsFsId: fs-083bc33f1640bfb1f
-    efsAccessPointId: <new-sit-i-ap-id>
-    efsRootDir: "/efs-sit-i/"
+  storage:
+    managedClaims:
+      efsFsId: fs-083bc33f1640bfb1f
+      efsAccessPointId: fsap-087cd2611f055b1fe
+      efsRootDir: /efs-sit-i/
