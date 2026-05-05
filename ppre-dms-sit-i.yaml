@@ -4,7 +4,7 @@ global:
     accountId: "407421832491"
     region: eu-central-1
   license: non-production
-  ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
+  ingressDomain: ppre-dms-siuat-i.ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
 
   ingress:
     ingressClassName: alb
