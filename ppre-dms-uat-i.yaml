@@ -2,9 +2,9 @@ global:
   firstInstallation: false
   aws:
     accountId: "407421832491"
-    region: "eu-central-1"
+    region: eu-central-1
   license: non-production
-  ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
+  ingressDomain: ppre-dms-siuat-i.ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
 
   ingress:
     ingressClassName: alb
@@ -17,7 +17,6 @@ global:
     ldapHost: ppredmsnp-ldap-allianzde-i-nlb-01afb668f8f2fe15.elb.eu-central-1.amazonaws.com
 
   ldapConfiguration:
-    ldapHost: ppredmsnp-ldap-wwgoom-i-nlb-a7736af632388fec.elb.eu-central-1.amazonaws.com
     allianzNA: true
     ldapHost: ppredmsnp-ldap-allianzna-i-nlb-b95f0a10f0cf63e7.elb.eu-central-1.amazonaws.com
 
@@ -43,8 +42,8 @@ global:
 
   secretManager:
     ibmBanSecretName: ppre-dms-uat-ldap-p8admin
-    ldapBindSecretName: ppre-dms-uat-ldap-p8bind
     icnDatabaseSecretName: ppre-dms-uat-db2-icn
+    ldapBindSecretName: ppre-dms-uat-ldap-p8bind
 
 icp4a:
   icn:
@@ -62,4 +61,4 @@ icp4a:
     managedClaims:
       efsFsId: fs-083bc33f1640bfb1f
       efsAccessPointId: fsap-0f71987ebd56ce80e
-      efsRootDir: "/efs-uat-i/"
+      efsRootDir: /efs-uat-i/
