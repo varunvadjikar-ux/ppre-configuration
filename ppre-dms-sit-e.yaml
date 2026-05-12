@@ -11,7 +11,7 @@ global:
     ingressClassName: alb
     alb:
       certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
-      subnetIds: subnet-0516c68277b8fd803,subnet-01bdc0b935dcd1626
+      subnetIds: subnet-063bf12c45f7dc014,subnet-05a588cebfe36a663
 
   additionalDefaultLdapConfigurations:
     allianzDe: true
@@ -23,6 +23,7 @@ global:
     ldapHost: ppredmsnp-ldap-allianzna-nlb-299459e7ca9a668e.elb.eu-central-1.amazonaws.com
  
   db2Configuration:
+    db2preCheck: false
     gcd:
       databaseHost: 44.86.92.147
       databasePort: 50201
@@ -43,6 +44,10 @@ global:
         databaseName: FNDB01
  
 icp4a:
+  cpe:
+    enabled: true
+  css:
+    enabled: true
   icn:
     enabled: false
  

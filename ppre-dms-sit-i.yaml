@@ -13,13 +13,53 @@ global:
       subnetIds: subnet-05a588cebfe36a663,subnet-063bf12c45f7dc014
 
   additionalDefaultLdapConfigurations:
-    allianzDe: true
-    ldapHost: ppredmsnp-ldap-allianzde-i-nlb-01afb668f8f2fe15.elb.eu-central-1.amazonaws.com
+    allianzDe: false
 
+  # PRIMARY LDAP: WWG00M (TUW accounts live here - baseDn matches this host)
   ldapConfiguration:
     ldapHost: ppredmsnp-ldap-wwgoom-i-nlb-a7736af632388fec.elb.eu-central-1.amazonaws.com
-    allianzNA: true
-    ldapHost: ppredmsnp-ldap-allianzna-i-nlb-b95f0a10f0cf63e7.elb.eu-central-1.amazonaws.com
+    ldapBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+    ldapGroupBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+
+  additionalLdapConfigurations:
+    - ldapId: allianzde
+      ldapBaseDn: "DC=allianzde,DC=rootdom,DC=net"
+      ldapGroupBaseDn: "DC=allianzde,DC=rootdom,DC=net"
+      ldapGroupMemberIdMap: groupofnames:member
+      ldapGroupMembershipSearchFilter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+      ldapGroupNameAttribute: "'*:cn'"
+      ldapHost: ppredmsnp-ldap-allianzde-i-nlb2-279d6810992f2459.elb.eu-central-1.amazonaws.com
+      ldapPort: 636
+      ldapSslEnabled: true
+      adGroupFilter: "(&(objectClass=group)(cn=%v))"
+      adUserFilter: "(&(objectClass=person)(|(cn=%v)(mail=%v)))"
+      ldapUserNameAttribute: "person:cn"
+
+    - ldapId: allianzNA
+      ldapBaseDn: "DC=allianzna,DC=rootdom,DC=net"
+      ldapGroupBaseDn: "DC=allianzna,DC=rootdom,DC=net"
+      ldapGroupMemberIdMap: groupofnames:member
+      ldapGroupMembershipSearchFilter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+      ldapGroupNameAttribute: "'*:cn'"
+      ldapHost: ppredmsnp-ldap-allianzna-i-nlb-b95f0a10f0cf63e7.elb.eu-central-1.amazonaws.com
+      ldapPort: 636
+      ldapSslEnabled: true
+      adGroupFilter: "(&(objectClass=group)(cn=%v))"
+      adUserFilter: "(&(objectClass=person)(|(cn=%v)(mail=%v)))"
+      ldapUserNameAttribute: "person:cn"
+
+    - ldapId: wwg00m
+      ldapBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+      ldapGroupBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+      ldapGroupMemberIdMap: groupofnames:member
+      ldapGroupMembershipSearchFilter: "(|(&(objectclass=groupofnames)(member={0}))(&(objectclass=groupofuniquenames)(uniquemember={0})))"
+      ldapGroupNameAttribute: "'*:cn'"
+      ldapHost: ppredmsnp-ldap-wwgoom-i-nlb-a7736af632388fec.elb.eu-central-1.amazonaws.com
+      ldapPort: 636
+      ldapSslEnabled: true
+      adGroupFilter: "(&(objectClass=group)(cn=%v))"
+      adUserFilter: "(&(objectClass=person)(|(cn=%v)(mail=%v)))"
+      ldapUserNameAttribute: "person:cn"
 
   db2Configuration:
     db2preCheck: false
@@ -51,6 +91,7 @@ icp4a:
     enabled: true
     dbSchema: ICN
     tableSpace: ICN
+    jvmCustomizeOptions: "DELIM=;-Dcom.sun.jndi.ldap.connect.pool.timeout=240000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow"
   cpe:
     enabled: false
   css:
