@@ -1,16 +1,16 @@
 global:
-  firstInstallation: false  
+  firstInstallation: false
   aws:
     accountId: "407421832491"
-    region: "eu-central-1"
+    region: eu-central-1
   license: non-production
-  #ingressDomain: ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
   ingressDomain: ppre-dms-siuat-e.ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
- 
+
   ingress:
     ingressClassName: alb
     alb:
-      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
+      #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
       subnetIds: subnet-063bf12c45f7dc014,subnet-05a588cebfe36a663
 
   additionalDefaultLdapConfigurations:
@@ -19,21 +19,20 @@ global:
 
   ldapConfiguration:
     ldapHost: ppredmsnp-ldap-wwgoom-nlb-4c465c72a1dd93c9.elb.eu-central-1.amazonaws.com
-    allianzNA: true
-    ldapHost: ppredmsnp-ldap-allianzna-nlb-299459e7ca9a668e.elb.eu-central-1.amazonaws.com
- 
+    ldapBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+    ldapGroupBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+
   db2Configuration:
     db2preCheck: false
     gcd:
       databaseHost: 44.86.92.147
       databasePort: 50201
       databaseName: FNDB01
- 
     icn:
       databaseHost: 44.86.92.147
       databasePort: 50201
       databaseName: FNDB01
- 
+
   p8Configuration:
     objectStores:
       - name: AREOS
@@ -42,15 +41,16 @@ global:
         datasourceName: FNDBDS
         xaDatasourceName: FNDBDSXA
         databaseName: FNDB01
- 
+
 icp4a:
-  cpe:
-    enabled: true
-  css:
-    enabled: true
   icn:
     enabled: false
- 
+  cpe:
+    enabled: true
+    jvmCustomizeOptions: "DELIM=;-Dcom.sun.jndi.ldap.connect.pool.timeout=240000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-DAdvanced.S3.SingleUploadRetryTimes=3;-DAdvanced.S3.MultiPartUploadRetryTimes=3;-Dsun.net.http.retryPost=false;-DFileNet.Content.PutBlockSizeKB=10240;-DFileNet.Content.GetBlockSizeKB=10240;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow"
+  css:
+    enabled: true
+
   storage:
     managedClaims:
       efsFsId: fs-0ed37449df8c80c69
