@@ -88,6 +88,14 @@ icp4a:
     enabled: true
     dbSchema: ICN
     tableSpace: ICN
+    jvmCustomizeOptions: "DELIM=;-Dcom.sun.jndi.ldap.connect.pool.timeout=240000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow;-Dmail.smtp.starttls.enable=true;-Dmail.smtp.ssl.protocols=TLSv1.2;-Dmail.smtp.auth=true"
+    javaMail:
+      host: "ppredmsnp-mail-nlb-3b100cf8cb2f9b3f.elb.eu-central-1.amazonaws.com"
+      port: "587"
+      sender: "are-dms-info@allianz.com"
+      sslEnabled: false
+      user: "ARE-DMS-INFO-TEST@wwg00m.rootdom.net"
+      password: '7l!(+H*"'
   cpe:
     enabled: false
   css:
