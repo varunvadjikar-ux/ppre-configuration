@@ -10,7 +10,8 @@ global:
     ingressClassName: alb
     alb:
       #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
-      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
+      #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/5e039d3b-ef9a-4ace-8a23-e66a5b831197
       subnetIds: subnet-063bf12c45f7dc014,subnet-05a588cebfe36a663
 
   additionalDefaultLdapConfigurations:
