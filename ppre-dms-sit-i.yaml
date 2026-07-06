@@ -10,13 +10,12 @@ global:
     ingressClassName: alb
     alb:
       #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
-      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/5e039d3b-ef9a-4ace-8a23-e66a5b831197
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/4be53090-b75b-4252-b4aa-d2708f06c74f
       subnetIds: subnet-05a588cebfe36a663,subnet-063bf12c45f7dc014
 
   additionalDefaultLdapConfigurations:
     allianzDe: false
 
-  # PRIMARY LDAP: WWG00M (TUW accounts live here - baseDn matches this host)
   ldapConfiguration:
     ldapHost: ppredmsnp-ldap-wwgoom-i-nlb-a7736af632388fec.elb.eu-central-1.amazonaws.com
     ldapBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
@@ -86,13 +85,32 @@ global:
     ibmBanSecretName: ppre-dms-sit-i-ldap-p8admin
     icnDatabaseSecretName: ppre-dms-sit-i-db2-icn
     ldapBindSecretName: ppre-dms-sit-i-ldap-p8bind
+    oidcClientSecretName: "ppre-dms-sit-oidc-client"
 
 icp4a:
+  oidcClient:
+    clientId: "93419219-f868-488a-890f-a975c67b4504"
+    discoveryEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0/.well-known/openid-configuration"
+    authEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/authorize"
+    tokenEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/token"
+    issuerIdentifier: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0"
+    jwkEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/discovery/v2.0/keys"
+    userInfoEndpoint: "https://graph.microsoft.com/oidc/userinfo"
+    urlPattern: "/navigator"
+    ssoHostnames:
+      - "ppre-dms-sit-i-icn.ppre-dms-sit.internet-dev.ec1.allianz.io"
+      - "ppre-sso-dms-sit-i-icn.ppre-dms-sit.agn-dev.ec1.aws.aztec.cloud.allianz"
+      - "realestate-dms-sit.srv.allianz"
+      - "ppre-dms-sit-i-icn-tr.ppre-dms-siuat-i.ppre-dms-siuat-crkxv-lsz6gseowq7.ec1.aws.aztec.cloud.allianz"
+    # Excluded from SSO (uses LDAP basic auth):
+    # - ppre-dms-sit-i-icn.ppre-dms-sit.agn-dev.ec1.aws.aztec.cloud.allianz
+    allowFailOverToBasicAuth: true
+    id: "ppre-dms-sit-i"
   icn:
     enabled: true
     dbSchema: ICN
     tableSpace: ICN
-    jvmCustomizeOptions: "DELIM=;-Dcom.sun.jndi.ldap.connect.pool.timeout=240000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow"
+    jvmCustomizeOptions: "DELIM=;-Djaxws.payload.highFidelity=true;-Djava.io.tmpdir=/opt/ibm/ICN/icntmp;-Dclient.encoding.override=UTF-8;-Dfile.encoding=UTF-8;-Dcom.sun.jndi.ldap.connect.pool.initsize=10;-Dcom.sun.jndi.ldap.connect.pool.maxsize=65;-Dcom.sun.jndi.ldap.connect.pool.prefsize=30;-Dcom.sun.jndi.ldap.connect.pool.timeout=30000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-Dmail.mime.encodeparameters=false;-Djdk.xml.xpathExprGrpLimit=0;-Djdk.xml.xpathExprOpLimit=0;-Djdk.xml.xpathTotalOpLimit=0;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow;-Dmail.smtp.starttls.enable=true;-Dmail.smtp.ssl.protocols=TLSv1.2;-Dmail.smtp.auth=true"
   cpe:
     enabled: false
   css:
@@ -105,3 +123,5 @@ icp4a:
       efsFsId: fs-083bc33f1640bfb1f
       efsAccessPointId: fsap-087cd2611f055b1fe
       efsRootDir: /efs-sit-i/
+
+# oidcClient moved under icp4a for subchart scope

@@ -9,9 +9,7 @@ global:
   ingress:
     ingressClassName: alb
     alb:
-      #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/fd6ed39f-93dc-411b-9c27-f65ec4ecf902
-      #certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/1059fffe-2df7-4d9b-b470-9e23d5981683
-      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/5e039d3b-ef9a-4ace-8a23-e66a5b831197
+      certificateArn: arn:aws:acm:eu-central-1:407421832491:certificate/4be53090-b75b-4252-b4aa-d2708f06c74f
       subnetIds: subnet-063bf12c45f7dc014,subnet-05a588cebfe36a663
 
   additionalDefaultLdapConfigurations:
@@ -48,7 +46,7 @@ icp4a:
     enabled: false
   cpe:
     enabled: true
-    jvmCustomizeOptions: "DELIM=;-Dcom.sun.jndi.ldap.connect.pool.timeout=240000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-DAdvanced.S3.SingleUploadRetryTimes=3;-DAdvanced.S3.MultiPartUploadRetryTimes=3;-Dsun.net.http.retryPost=false;-DFileNet.Content.PutBlockSizeKB=10240;-DFileNet.Content.GetBlockSizeKB=10240;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow"
+    jvmCustomizeOptions: "DELIM=;-Duser.dir=/opt/ibm/wlp/usr/servers/defaultServer/FileNet;-Dclient.encoding.override=UTF-8;-Dfile.encoding=UTF-8;-Dcom.sun.jndi.ldap.connect.pool.initsize=1;-Dcom.sun.jndi.ldap.connect.pool.maxsize=65;-Dcom.sun.jndi.ldap.connect.pool.timeout=30000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-Dcom.sun.jndi.ldap.connect.pool.authentication=none simple DIGEST-MD5;-DAdvanced.S3.SingleUploadRetryTimes=3;-DAdvanced.S3.MultiPartUploadRetryTimes=3;-Dsun.net.http.retryPost=false;-DFileNet.Content.PutBlockSizeKB=10240;-DFileNet.Content.GetBlockSizeKB=10240;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow"
   css:
     enabled: true
 

@@ -1,0 +1,63 @@
+global:
+  firstInstallation: false
+  aws:
+    accountId: "804231018935"
+    region: eu-central-1
+  license: production
+  ingressDomain: ppre-dms-prod-e.ppre-dms-prod-euc1
+
+  ingress:
+    ingressClassName: alb
+    alb:
+      certificateArn: arn:aws:acm:eu-central-1:804231018935:certificate/d75e969c-14bd-4731-b1f0-ab3357b52499
+      subnetIds: subnet-0a4e3ba7bd81b48be,subnet-028569894b13d5bf8
+
+  additionalDefaultLdapConfigurations:
+    allianzDe: true
+    ldapHost: ppredmsprod-ldap-allianzde-nlb-413ae9f6d652f4d3.elb.eu-central-1.amazonaws.com
+
+  ldapConfiguration:
+    ldapHost: ppredmsprod-ldap-wwgoom-nlb-158d191b2213ddcf.elb.eu-central-1.amazonaws.com
+    ldapBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+    ldapGroupBaseDn: "DC=wwg00m,DC=rootdom,DC=net"
+
+  db2Configuration:
+    db2preCheck: false
+    db2SslEnabled: false
+    gcd:
+      databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
+      databasePort: 50000
+      databaseName: FNDB01
+    icn:
+      databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
+      databasePort: 50000
+      databaseName: FNDB01
+
+  p8Configuration:
+    objectStores:
+      - name: AREOS
+        databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
+        databasePort: 50000
+        datasourceName: FNOSDS
+        xaDatasourceName: FNOSDSXA
+        databaseName: FNDB01
+
+  secretManager:
+    ibmBanSecretName: ppre-dms-prod-ldap-p8admin
+    icnDatabaseSecretName: ppre-dms-prod-db2-icn
+    ldapBindSecretName: ppre-dms-prod-ldap-p8bind
+
+icp4a:
+  icn:
+    enabled: false
+  cpe:
+    enabled: true
+    jvmCustomizeOptions: "DELIM=;-Duser.dir=/opt/ibm/wlp/usr/servers/defaultServer/FileNet;-Dclient.encoding.override=UTF-8;-Dfile.encoding=UTF-8;-Dcom.sun.jndi.ldap.connect.pool.initsize=1;-Dcom.sun.jndi.ldap.connect.pool.maxsize=65;-Dcom.sun.jndi.ldap.connect.pool.timeout=30000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-Dcom.sun.jndi.ldap.connect.pool.authentication=none simple DIGEST-MD5;-DAdvanced.S3.SingleUploadRetryTimes=3;-DAdvanced.S3.MultiPartUploadRetryTimes=3;-Dsun.net.http.retryPost=false;-DFileNet.Content.PutBlockSizeKB=10240;-DFileNet.Content.GetBlockSizeKB=10240;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow;-Djavax.net.ssl.trustStore=/shared/tls/truststore/pkcs12/trusts.p12;-Djavax.net.ssl.trustStorePassword=ppre-dms;-Djavax.net.ssl.trustStoreType=PKCS12"
+  css:
+    enabled: true
+
+  storage:
+    managedClaims:
+      efsFsId: fs-03ef6420f0f591ff8
+      efsAccessPointId: fsap-07e25044ff3eec01b
+      efsRootDir: /efs/prod-e/
