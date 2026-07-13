@@ -4,13 +4,15 @@ global:
     accountId: "804231018935"
     region: eu-central-1
   license: production
-  ingressDomain: ppre-dms-prod-e.ppre-dms-prod-euc1
+  ingressDomain: ppre-dms-prod-e.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
 
   ingress:
     ingressClassName: alb
     alb:
       certificateArn: arn:aws:acm:eu-central-1:804231018935:certificate/d75e969c-14bd-4731-b1f0-ab3357b52499
-      subnetIds: subnet-0a4e3ba7bd81b48be,subnet-028569894b13d5bf8
+      #subnetIds: subnet-0a4e3ba7bd81b48be,subnet-028569894b13d5bf8 ##Commented these enterprise routable subnets because AGN ingress was not reachable and throwing error 503 service not available
+      subnetIds: subnet-022f5f387e69045d6,subnet-0e26f158238eb9248 #added interaction routable subnets to check if works with agn ingress
+
 
   additionalDefaultLdapConfigurations:
     allianzDe: true
@@ -23,32 +25,35 @@ global:
 
   db2Configuration:
     db2preCheck: false
-    db2SslEnabled: false
+    db2SslEnabled: true
     gcd:
       databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-      databasePort: 50000
+      databasePort: 50200
       databaseName: FNDB01
     icn:
       databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-      databasePort: 50000
+      databasePort: 50200
       databaseName: FNDB01
 
   p8Configuration:
     objectStores:
       - name: AREOS
         databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-        databasePort: 50000
+        databasePort: 50200
         datasourceName: FNOSDS
         xaDatasourceName: FNOSDSXA
         databaseName: FNDB01
 
-  secretManager:
-    ibmBanSecretName: ppre-dms-prod-ldap-p8admin
-    icnDatabaseSecretName: ppre-dms-prod-db2-icn
-    ldapBindSecretName: ppre-dms-prod-ldap-p8bind
-
 icp4a:
   icn:
+    enabled: false
+  iccsap:
+    enabled: false
+  graphql:
+    enabled: false
+  tm:
+    enabled: false
+  ier:
     enabled: false
   cpe:
     enabled: true
@@ -60,4 +65,4 @@ icp4a:
     managedClaims:
       efsFsId: fs-03ef6420f0f591ff8
       efsAccessPointId: fsap-07e25044ff3eec01b
-      efsRootDir: /efs/prod-e/
+      efsRootDir: /efs/

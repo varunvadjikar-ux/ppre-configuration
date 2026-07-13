@@ -4,7 +4,7 @@ global:
     accountId: "804231018935"
     region: eu-central-1
   license: production
-  ingressDomain: ppre-dms-prod-i.ppre-dms-prod-euc1
+  ingressDomain: ppre-dms-prod-i.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
 
   ingress:
     ingressClassName: alb
@@ -60,29 +60,24 @@ global:
 
   db2Configuration:
     db2preCheck: false
+    db2SslEnabled: true
     gcd:
       databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-      databasePort: 50000
+      databasePort: 50200
       databaseName: FNDB01
     icn:
       databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-      databasePort: 50000
+      databasePort: 50200
       databaseName: FNDB01
 
   p8Configuration:
     objectStores:
       - name: AREOS
         databaseHost: slc15016.ppre-p-ec1.ec1.aws.aztec.cloud.allianz
-        databasePort: 50000
+        databasePort: 50200
         datasourceName: FNOSDS
         xaDatasourceName: FNOSDSXA
         databaseName: FNDB01
-
-  secretManager:
-    ibmBanSecretName: ppre-dms-prod-i-ldap-p8admin
-    icnDatabaseSecretName: ppre-dms-prod-i-db2-icn
-    ldapBindSecretName: ppre-dms-prod-i-ldap-p8bind
-    oidcClientSecretName: ppre-dms-prod-oidc-client
 
 icp4a:
   oidcClient:
@@ -114,17 +109,17 @@ icp4a:
     enabled: false
   css:
     enabled: false
-  p8:
+  iccsap:
+    enabled: false
+  graphql:
+    enabled: false
+  tm:
+    enabled: false
+  ier:
     enabled: false
 
   storage:
     managedClaims:
       efsFsId: fs-0640f3a3355d534b0
       efsAccessPointId: fsap-063c237d95a4f4deb
-      efsRootDir: /efs/prod-i
-
-icn:
-  jvmCustomizeOptions: "DELIM=;-Djaxws.payload.highFidelity=true;-Djava.io.tmpdir=/opt/ibm/ICN/icntmp;-Dclient.encoding.override=UTF-8;-Dfile.encoding=UTF-8;-Dcom.sun.jndi.ldap.connect.pool.initsize=10;-Dcom.sun.jndi.ldap.connect.pool.maxsize=65;-Dcom.sun.jndi.ldap.connect.pool.prefsize=30;-Dcom.sun.jndi.ldap.connect.pool.timeout=30000;-Dcom.sun.jndi.ldap.connect.pool.protocol=plain ssl;-Dmail.mime.encodeparameters=false;-Djdk.xml.xpathExprGrpLimit=0;-Djdk.xml.xpathExprOpLimit=0;-Djdk.xml.xpathTotalOpLimit=0;-DFileNet.WSI.AutoDetectLTPAToken=true;-Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true;-Dcom.sun.jndi.ldap.referral=follow;-Dmail.smtp.starttls.enable=true;-Dmail.smtp.ssl.protocols=TLSv1.2;-Dmail.smtp.auth=true"
-
-cpe:
-  jvmCustomizeOptions: ""
+      efsRootDir: /efs/

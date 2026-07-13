@@ -61,6 +61,7 @@ global:
 
   db2Configuration:
     db2preCheck: false
+    db2SslEnabled: true
     gcd:
       databaseHost: 44.86.92.147
       databasePort: 50200

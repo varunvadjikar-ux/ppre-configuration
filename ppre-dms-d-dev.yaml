@@ -4,7 +4,7 @@ global:
     accountId: "407421832491"
     region: "eu-central-1"
   license: non-production
-  ingressDomain:  ppre-dms-d.ppre-dms-d-d4-j94c6-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
+  ingressDomain: ppre-dms-d.ppre-dms-d-d4-j94c6-lsz6gseowq7.ec1.aws.aztec.cloud.allianz
   ingress:
     ingressClassName: alb
     alb:
@@ -22,7 +22,6 @@ global:
       databasePort: 50200
       databaseName: FNDB
 
-
   p8Configuration:
     objectStores:
       - name: AREOS
@@ -33,9 +32,38 @@ global:
         databaseName: FNDB
 
 icp4a:
+  oidcClient:
+    clientId: "93419219-f868-488a-890f-a975c67b4504"
+    discoveryEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0/.well-known/openid-configuration"
+    authEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/authorize"
+    tokenEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/token"
+    issuerIdentifier: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0"
+    jwkEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/discovery/v2.0/keys"
+    userInfoEndpoint: "https://graph.microsoft.com/oidc/userinfo"
+    urlPattern: "/navigator"
+    ssoHostnames:
+      - "ppre-dms-d-icn.ppre-dms-d.ppre-dms-d-d4-j94c6-lsz6gseowq7.ec1.aws.aztec.cloud.allianz"
+    allowFailOverToBasicAuth: true
+    id: "ppre-dms-d-dev"
+
   icn:
-   dbSchema: ICN1
-   tableSpace: ICNTS
+    enabled: true
+    dbSchema: ICN1
+    tableSpace: ICNTS
+
+  cpe:
+    enabled: true
+  css:
+    enabled: true
+  iccsap:
+    enabled: false
+  graphql:
+    enabled: false
+  tm:
+    enabled: false
+  ier:
+    enabled: false
+
   storage:
     managedClaims:
       efsFsId: fs-0aa502858e8d17fbf
