@@ -115,7 +115,7 @@ icp4a:
       sender: "are-dms-info@allianz.com"
       sslEnabled: false
       user: "ARE-DMS-INFO-TEST@wwg00m.rootdom.net"
-      password: '7l!(+H*"'
+      password: ''
   cpe:
     enabled: false
   css:
