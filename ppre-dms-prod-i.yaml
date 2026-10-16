@@ -79,20 +79,7 @@ global:
         xaDatasourceName: FNOSDSXA
         databaseName: FNDB01
 
-icp4a:
-  oidcClient:
-    clientId: "93419219-f868-488a-890f-a975c67b4504"
-    discoveryEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0/.well-known/openid-configuration"
-    authEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/authorize"
-    tokenEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/oauth2/v2.0/token"
-    issuerIdentifier: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/v2.0"
-    jwkEndpoint: "https://login.microsoftonline.com/6e06e42d-6925-47c6-b9e7-9581c7ca302a/discovery/v2.0/keys"
-    userInfoEndpoint: "https://graph.microsoft.com/oidc/userinfo"
-    urlPattern: "/navigator"
-    ssoHostnames:
-      - "realestate-dms.srv.allianz"
-    allowFailOverToBasicAuth: true
-    id: "ppre-dms-prod-i"
+//edited
   icn:
     enabled: true
     dbSchema: ICN
