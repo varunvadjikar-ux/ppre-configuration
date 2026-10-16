@@ -3,8 +3,7 @@ kind: Ingress
 metadata:
   annotations:
     //edited
-    alb.ingress.kubernetes.io/backend-protocol: HTTP
-    alb.ingress.kubernetes.io/healthcheck-path: /health
+    
   name: ppre-dms-d-eds
   namespace: ppre-dms-d
 spec:
