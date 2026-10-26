@@ -15,4 +15,25 @@ spec:
       labels:
         app: ppre-dms-d-eds-deploy
     spec:
-     //edited
+      securityContext:
+        runAsUser: 50001
+        runAsGroup: 0
+        fsGroup: 0
+        
+      containers:
+      - name: ppre-dms-d-eds-deploy
+        image: registry.regional.devops-services.ec1.aws.aztec.cloud.allianz/adsr-7sc6s/ppre-dms-custom-apps:areedsservice-1.0
+        ports:
+          - containerPort: 8080
+        env:
+        - name: JSON_PATH
+          value: /opt/ibm/JSON          # from docker run
+        volumeMounts:
+        - name: eds-json
+          mountPath: /opt/ibm/JSON      # same as Docker run
+          subPath: edsJson
+ 
+      volumes:
+      - name: eds-json
+        persistentVolumeClaim:
+          claimName: ppre-dms-d-ppre-dms-d-icn-pluginstore   # existing ICN EFS PVC
