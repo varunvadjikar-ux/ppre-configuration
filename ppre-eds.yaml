@@ -1,1 +1,21 @@
-//edited
+apiVersion: v1
+kind: Pod
+metadata:
+  name: areeds
+  namespace: ppre-dms-d
+spec:
+  securityContext:
+    runAsUser: 0
+    runAsGroup: 0
+    fsGroup: 0
+  containers:
+  - name: areeds
+    image: registry.regional.devops-services.ec1.aws.aztec.cloud.allianz/adsr-7sc6s/ppre-dms-custom-apps:areedsservice-1.0
+    command: ["/bin/bash", "-c", "sleep infinity"]
+    volumeMounts:
+    - name: eds-efs
+      mountPath: /opt/json/
+  volumes:
+  - name: eds-efs
+    persistentVolumeClaim:
+      claimName: ppre-dms-d-ppre-dms-d-eds-filestore
